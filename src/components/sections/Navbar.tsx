@@ -1,13 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-
-const navLinks = [
-  { name: 'Home', href: '#home' },
-  { name: 'Services', href: '#services' },
-  { name: 'Works', href: '#works' },
-  { name: 'About', href: '#about' },
-  { name: 'Contact', href: '#contact' },
-];
+import { navLinks } from '../../data/constants';
 
 export function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
@@ -54,7 +47,7 @@ export function Navbar() {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-2 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-[20px] shadow-[0_4px_30px_rgba(0,0,0,0.1)] flex items-center gap-1"
+      className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-2 py-2 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 backdrop-blur-[20px] shadow-[0_4px_30px_rgba(0,0,0,0.1)] flex items-center gap-1 transition-colors duration-500"
     >
       {navLinks.map((link) => {
         const isActive = activeSection === link.href.substring(1);
@@ -63,14 +56,14 @@ export function Navbar() {
             key={link.name}
             href={link.href}
             onClick={(e) => handleNavClick(e, link.href)}
-            className={`relative px-5 py-2 text-sm font-medium transition-colors duration-300 rounded-full ${
-              isActive ? 'text-black' : 'text-white/70 hover:text-white'
+            className={`relative px-5 py-2 text-sm font-medium transition-colors duration-500 rounded-full ${
+              isActive ? 'text-white dark:text-black' : 'text-foreground/70 hover:text-foreground'
             }`}
           >
             {isActive && (
               <motion.div
                 layoutId="nav-pill"
-                className="absolute inset-0 bg-white rounded-full z-0"
+                className="absolute inset-0 bg-black dark:bg-white rounded-full z-0"
                 transition={{ type: "spring", stiffness: 400, damping: 30 }}
               />
             )}

@@ -40,7 +40,7 @@ export function HeroSection() {
             <defs>
               <path id="circle" d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
             </defs>
-            <text className="text-[11px] fill-white/80 font-medium tracking-widest">
+            <text className="text-[11px] fill-black/80 dark:fill-white/80 font-medium tracking-widest transition-colors duration-500">
               <textPath href="#circle" startOffset="0%">
                 Panda Praba • Creative Studio • Panda Praba • Creative Studio •
               </textPath>

@@ -13,7 +13,7 @@ interface AvatarProps {
 export function Avatar({ children, className, onHover }: AvatarProps) {
   return (
     <motion.div
-      className={cn("relative flex h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-black bg-white/10", className)}
+      className={cn("relative flex h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/10 backdrop-blur-sm transition-colors duration-500", className)}
       whileHover={{ y: -8, scale: 1.1, zIndex: 50 }}
       onHoverStart={() => onHover?.(true)}
       onHoverEnd={() => onHover?.(false)}
@@ -30,7 +30,7 @@ export function AvatarImage({ src, alt = "" }: { src: string; alt?: string }) {
 
 export function AvatarFallback({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("flex h-full w-full items-center justify-center bg-white/10 text-sm font-medium text-white", className)}>
+    <div className={cn("flex h-full w-full items-center justify-center bg-black/5 dark:bg-white/10 text-sm font-medium text-black/70 dark:text-white transition-colors duration-500", className)}>
       {children}
     </div>
   );
@@ -45,7 +45,7 @@ export function AvatarGroupTooltip({ children, isHovered = false }: { children: 
           animate={{ opacity: 1, y: -4, scale: 1 }}
           exit={{ opacity: 0, y: 10, scale: 0.9 }}
           transition={{ type: "spring", stiffness: 300, damping: 25 }}
-          className="absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1.5 text-xs text-white shadow-xl z-50"
+          className="absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-white/80 dark:bg-black/80 backdrop-blur-md border border-black/10 dark:border-white/20 px-3 py-1.5 text-xs text-black dark:text-white shadow-xl z-50 transition-colors duration-500"
         >
           {children}
         </motion.div>
